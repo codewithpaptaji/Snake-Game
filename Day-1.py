@@ -12,6 +12,7 @@ black = (0, 0, 0)
 red = (213, 50, 80)
 green = (0, 255, 0)
 blue = (50, 153, 213)
+purple = (128, 0, 128)
 
 # Display size
 width = 600
@@ -28,7 +29,7 @@ score_font = pygame.font.SysFont(None, 35)
 
 def our_snake(snake_block, snake_list):
     for x in snake_list:
-        pygame.draw.rect(screen, black, [x[0], x[1], snake_block, snake_block])
+        pygame.draw.rect(screen, white, [x[0], x[1], snake_block, snake_block])
 
 def Your_score(score):
     value = score_font.render("Score: " + str(score), True, yellow)
@@ -57,7 +58,7 @@ def gameLoop():
     while not game_over:
 
         while game_close:
-            screen.fill(blue)
+            screen.fill(black)
             message("You Lost! Press C-Play Again or Q-Quit", red)
             Your_score(length_of_snake - 1)
             length_of_mid_snake = length_of_snake / 2
@@ -120,8 +121,8 @@ def gameLoop():
         else:
             del snake_list[0]
 
-        screen.fill(blue)
-        pygame.draw.rect(screen, green, [foodx, foody, snake_block, snake_block])
+        screen.fill(black)
+        pygame.draw.rect(screen, purple, [foodx, foody, snake_block, snake_block])
         our_snake(snake_block, snake_list)
         Your_score(length_of_snake - 1)
 
